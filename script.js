@@ -1,7 +1,4 @@
-/* =========================================================
-   Generate Your Forever Partner — script.js
-   Vanilla JS, no dependencies, no network calls.
-   ========================================================= */
+
 (function () {
   "use strict";
 
@@ -14,7 +11,6 @@
     personality: { ei: 1, sn: 5, tf: 16, jp: 14 }
   };
 
-  // Single source of truth. Reset on every full page load.
   var state = {
     userName: DEFAULTS.userName,
     partnerName: DEFAULTS.partnerName,
@@ -32,17 +28,13 @@
 
   var el = {};
 
-  /* ---------- Helpers ---------- */
 
-  // Split into user-perceived characters (so emoji stay whole).
   function charList(str) { return Array.from(str || ""); }
 
-  // No length limits: only flattens line breaks/tabs so text stays on one logical line.
   function toPlainLine(value) {
     return String(value || "").replace(/[\r\n\t]+/g, " ");
   }
 
-  // Sizes a text input to exactly fit its content so it sits inline in the sentence.
   var measureCtx = null;
   function autosizeInput(input) {
     if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
@@ -52,11 +44,6 @@
     var w = measureCtx.measureText(text).width;
     input.style.width = Math.ceil(w + 2) + "px";
   }
-
-  /* ---------- Title fit ----------
-     The title should end where it does in the reference (~x 905 of 1332).
-     If a fallback font renders it wider, condense it a touch instead of
-     letting it slide behind her. Cossette Titre normally needs no change. */
   function fitTitle() {
     var title = el.title;
     title.style.setProperty("--title-fit", "1");
@@ -67,7 +54,7 @@
     if (natural > maxWidth) title.style.setProperty("--title-fit", String(Math.max(0.7, maxWidth / natural)));
   }
 
-  /* ---------- Random lady (once per load) ---------- */
+  /*lady*/
 
   function selectRandomLady() {
     var randomNumber = Math.floor(Math.random() * LADY_COUNT) + 1;
@@ -85,7 +72,7 @@
     if (ladyImage.complete && ladyImage.naturalWidth) ladyImage.classList.add("is-loaded");
   }
 
-  /* ---------- MBTI ---------- */
+  /*MBTI*/
 
   function updateMBTI() {
     var p = state.personality;
@@ -109,7 +96,7 @@
     input.setAttribute("aria-valuetext", v + " of 20, " + word + side.toLowerCase());
   }
 
-  /* ---------- Speech bubble ---------- */
+  /*text bubble*/
 
   function formatActivity(raw) {
     var a = String(raw || "").replace(/\s+/g, " ").trim();
@@ -127,20 +114,13 @@
     return chars.join("");
   }
 
-  /* Personality-driven speech:
-     1st letter  E → opens "Hey!", every "." after it becomes "!~"
-                 I → opens "hii...", every "!" after it becomes "."
-     2nd letter  S → "Nice to meet you {name}!"
-                 N → "It's like fate that we met {name}!"
-     3rd letter  T → "I see."    F → "OMG!"
-     4th letter  J → "...that's quite insightful."
-                 P → "...that's totally understandable."            */
+  /*text personality*/
+   */
   function updateSpeechBubble() {
     var her = state.partnerName.trim();
     var you = state.userName.trim();
     var type = state.mbti || "ESFP";
 
-    // The reference artwork greets the untouched default as "John".
     if (!state.userNameTouched && you === DEFAULTS.userName) you = "John";
 
     var activity = formatActivity(state.activity);
@@ -164,7 +144,6 @@
     var verdict = type[3] === "J" ? "quite insightful" : "totally understandable";
     var closing = " And honestly?— that's " + verdict + ".";
 
-    // Punctuation mood applies to everything after the opener.
     var rest = intro + greet + react + closing;
     rest = type[0] === "I" ? rest.replace(/!/g, ".") : rest.replace(/\./g, "!~");
 
@@ -172,7 +151,6 @@
     if (el.speech.textContent !== text) el.speech.textContent = text;
   }
 
-  /* ---------- Activity (contenteditable) ---------- */
 
   function getActivityText() {
     return (el.activity.textContent || "").replace(/​/g, "");
@@ -189,7 +167,6 @@
 
   function insertPlainText(text) {
     if (!text) return;
-    // execCommand keeps native undo where supported; fall back to Range insertion.
     var ok = false;
     try { ok = document.execCommand("insertText", false, text); } catch (e) { ok = false; }
     if (!ok) {
@@ -220,10 +197,8 @@
     updateSpeechBubble();
   }
 
-  /* ---------- Events ---------- */
 
   function initializeEventListeners() {
-    // Names
     [
       { input: el.userName, key: "userName" },
       { input: el.partnerName, key: "partnerName" }
@@ -240,8 +215,8 @@
         if (e.key === "Enter") { e.preventDefault(); f.input.blur(); }
       });
     });
+  /*slider*/
 
-    // Sliders: `input` fires continuously while dragging.
     el.sliders.forEach(function (s) {
       s.addEventListener("input", function () {
         state.personality[s.dataset.key] = Number(s.value);
@@ -250,7 +225,6 @@
       });
     });
 
-    // Activity: block line breaks and rich content (no length limit).
     el.activity.addEventListener("beforeinput", function (e) {
       var t = e.inputType || "";
       if (t === "insertParagraph" || t === "insertLineBreak") { e.preventDefault(); return; }
@@ -259,14 +233,13 @@
 
       if (t === "insertFromDrop" || t === "insertFromPaste") {
         var incoming = e.dataTransfer ? e.dataTransfer.getData("text/plain") : null;
-        if (incoming == null) return; // let `input` clean up
+        if (incoming == null) return; 
         e.preventDefault();
         insertPlainText(toPlainLine(incoming));
       }
     });
 
     el.activity.addEventListener("paste", function (e) {
-      // Always paste as plain text (covers browsers without beforeinput dataTransfer).
       e.preventDefault();
       var text = (e.clipboardData || window.clipboardData).getData("text") || "";
       insertPlainText(toPlainLine(text));
@@ -276,16 +249,13 @@
 
     el.activity.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); el.activity.blur(); }
-      // Block bold/italic/underline shortcuts.
       if ((e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key)) e.preventDefault();
     });
 
     el.activity.addEventListener("input", syncActivity);
 
-    // Clean up after IME composition ends.
     el.activity.addEventListener("compositionend", syncActivity);
 
-    // Re-measure name inputs when fonts finish loading or the viewport changes.
     var resizeTimer = null;
     window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);
@@ -304,7 +274,6 @@
     }
   }
 
-  /* ---------- Init ---------- */
 
   function initializeWebsite() {
     el.title = document.querySelector(".title");
@@ -315,7 +284,6 @@
     el.activity = document.getElementById("activity");
     el.sliders = Array.prototype.slice.call(document.querySelectorAll(".trait"));
 
-    // Prefer the plain-text-only editing mode where the browser supports it.
     try {
       el.activity.setAttribute("contenteditable", "plaintext-only");
       if (el.activity.contentEditable !== "plaintext-only") el.activity.setAttribute("contenteditable", "true");
@@ -323,7 +291,6 @@
       el.activity.setAttribute("contenteditable", "true");
     }
 
-    // Force defaults (browsers may restore form values on back/forward or soft reload).
     el.userName.value = DEFAULTS.userName;
     el.partnerName.value = DEFAULTS.partnerName;
     el.activity.textContent = DEFAULTS.activity;
@@ -342,7 +309,6 @@
     initializeEventListeners();
   }
 
-  // Reset if the page is restored from the back/forward cache.
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) window.location.reload();
   });
