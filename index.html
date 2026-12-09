@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate Your Forever Partner</title>
+  <meta name="description" content="An interactive digital artwork: name her, tune her personality, tell her about your day.">
+
+  <!-- Cossette Titre from Google Fonts. To self-host, see the commented @font-face at the top of style.css. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%226%22 y=%222%22 width=%224%22 height=%2212%22 fill=%22%23FFFF00%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cossette+Titre&display=swap">
+
+  <link rel="preload" href="./bg.jpg" as="image">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+    <div class="glass" aria-hidden="true"></div>
+
+    <p class="top-note">* Fill out all yellow text / interactives</p>
+
+    <h1 class="title">Generate Your Forever Partner</h1>
+
+    <span class="rule" aria-hidden="true"></span>
+
+    <div class="names">
+      <label class="names__label" for="user-name">YOUR NAME:</label>
+      <span class="names__field">
+        <span class="deco" aria-hidden="true">[____</span><input
+          id="user-name" class="ink-input" type="text" value="JOHN" maxlength="10"
+          autocomplete="off" autocapitalize="off" spellcheck="false"
+          aria-label="Your name (up to 10 characters)"><span class="deco" aria-hidden="true">______]</span>
+      </span>
+
+      <label class="names__label" for="partner-name">HER NAME:</label>
+      <span class="names__field">
+        <span class="deco" aria-hidden="true">[____</span><input
+          id="partner-name" class="ink-input" type="text" value="JANE" maxlength="10"
+          autocomplete="off" autocapitalize="off" spellcheck="false"
+          aria-label="Her name (up to 10 characters)"><span class="deco" aria-hidden="true">______]</span>
+      </span>
+    </div>
+
+    <div class="bubble" aria-live="polite">
+      <p class="bubble__body" id="speech">Hey! My name is JANE. Nice to meet you John! OMG! You took a long walk at the park and stared at a street lamp before going home to sleep? And honestly?— that's real. ✨</p>
+      <span class="bubble__tail" aria-hidden="true"></span>
+    </div>
+
+    <section class="personality" aria-labelledby="personality-heading">
+      <h2 class="personality__heading" id="personality-heading">
+        <span class="personality__lead">Make me a girlfriend that is</span>
+        <output class="mbti" id="mbti" for="slider-ei slider-sn slider-tf slider-jp" aria-live="polite" aria-label="Her personality type">ESFP</output>
+      </h2>
+
+      <div class="sliders">
+        <span class="sliders__left" aria-hidden="true">EXTROVERTED</span>
+        <input class="trait" id="slider-ei" type="range" min="1" max="20" step="1" value="1"
+               aria-label="Extroverted to introverted" data-key="ei" data-left="Extroverted" data-right="Introverted">
+        <span class="sliders__right" aria-hidden="true">INTROVERTED</span>
+
+        <span class="sliders__left" aria-hidden="true">SENSING</span>
+        <input class="trait" id="slider-sn" type="range" min="1" max="20" step="1" value="5"
+               aria-label="Sensing to intuitive" data-key="sn" data-left="Sensing" data-right="Intuitive">
+        <span class="sliders__right" aria-hidden="true">INTUITIVE</span>
+
+        <span class="sliders__left" aria-hidden="true">THINKING</span>
+        <input class="trait" id="slider-tf" type="range" min="1" max="20" step="1" value="16"
+               aria-label="Thinking to feeling" data-key="tf" data-left="Thinking" data-right="Feeling">
+        <span class="sliders__right" aria-hidden="true">FEELING</span>
+
+        <span class="sliders__left" aria-hidden="true">JUDGING</span>
+        <input class="trait" id="slider-jp" type="range" min="1" max="20" step="1" value="14"
+               aria-label="Judging to perceiving" data-key="jp" data-left="Judging" data-right="Perceiving">
+        <span class="sliders__right" aria-hidden="true">PERCEIVING</span>
+      </div>
+
+      <p class="hint"><span class="hint__star" aria-hidden="true">*</span> Drag the yellow sliders to change her personality.</p>
+    </section>
+
+    <p class="today">
+      <span class="today__lead">TODAY I....</span><span class="deco" aria-hidden="true">________</span><span
+        id="activity" class="activity" contenteditable="true" role="textbox" aria-multiline="false"
+        aria-label="What you did today (up to 100 characters)" spellcheck="false"
+        tabindex="0">Took a long walk at the park and stared at a street lamp before going home to sleep</span><span class="deco" aria-hidden="true">____________________.</span>
+    </p>
+
+    <img class="lady" id="lady-image" alt="" aria-hidden="true" decoding="async">
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

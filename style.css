@@ -1,0 +1,510 @@
+/* =========================================================
+   Generate Your Forever Partner — style.css
+   Reference canvas: 1332 × 798. Every desktop measurement is
+   written in --u, one reference pixel scaled to the viewport.
+   ========================================================= */
+
+/* Cossette Titre loads from Google Fonts (see index.html).
+   To self-host instead, put CossetteTitre-Regular.woff2 in ./fonts and
+   uncomment this block — it is listed first in --font, so it wins.
+
+@font-face {
+  font-family: "Cossette Titre Local";
+  src: url("./fonts/CossetteTitre-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+:root {
+  --yellow: #FFFF00;
+  --white: #FFFFFF;
+  --black: #000000;
+  --red: #FF2B2B;
+
+  --font: "Cossette Titre Local", "Cossette Titre", "Arial Narrow", "Liberation Sans Narrow", "Helvetica Neue Condensed", sans-serif-condensed, sans-serif;
+
+  /* 1 reference pixel */
+  --u: min(calc(100vw / 1332), calc(100vh / 798));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body { overflow: hidden; }
+
+/* Everything uses the one family + weight, including form controls. */
+input, output, button, textarea, label, h1, h2, p {
+  font-family: inherit;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ---------- Background ---------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--black);
+  background-image: url("./bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Stage ---------- */
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ---------- Main frosted-glass panel ---------- */
+.glass {
+  position: absolute;
+  z-index: 1;
+  top: calc(20 * var(--u));
+  left: calc(30 * var(--u));
+  right: calc(24 * var(--u));
+  bottom: calc(16 * var(--u));
+  border-radius: calc(40 * var(--u));
+  border: 1px solid rgba(0, 0, 0, 0.9);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.30) 22%,
+    rgba(150, 150, 150, 0.22) 48%,
+    rgba(30, 30, 30, 0.40) 78%,
+    rgba(25, 25, 25, 0.62) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 calc(6 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* ---------- Shared bits ---------- */
+.deco { color: var(--white); white-space: pre; }
+
+.top-note,
+.title,
+.rule,
+.names,
+.personality,
+.today { position: absolute; z-index: 3; }
+
+/* ---------- Top instruction (static yellow) ---------- */
+.top-note {
+  left: calc(75 * var(--u));
+  top: calc(41 * var(--u));
+  font-size: calc(14 * var(--u));
+  line-height: 1.2;
+  color: var(--yellow);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- Title ---------- */
+.title {
+  left: calc(70 * var(--u));
+  top: calc(62 * var(--u));
+  font-size: calc(88 * var(--u));
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  color: var(--white);
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--title-fit, 1));
+  text-shadow: 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+/* ---------- White rule ---------- */
+.rule {
+  left: calc(74 * var(--u));
+  top: calc(215 * var(--u));
+  width: calc(154 * var(--u));
+  height: calc(5 * var(--u));
+  background: var(--white);
+  pointer-events: none;
+}
+
+/* ---------- Name fields ---------- */
+.names {
+  left: calc(85 * var(--u));
+  top: calc(264 * var(--u));
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: calc(5 * var(--u));
+  row-gap: calc(1 * var(--u));
+  font-size: calc(15 * var(--u));
+  line-height: calc(19 * var(--u));
+  color: var(--white);
+}
+.names__label { white-space: nowrap; cursor: text; }
+.names__field { white-space: nowrap; display: inline-flex; align-items: baseline; }
+
+/* Inline text inputs that read as part of the artwork */
+.ink-input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  width: 3ch;                 /* JS sizes it to the text */
+  min-width: 0.6em;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--yellow);
+  -webkit-text-fill-color: var(--yellow);
+  caret-color: var(--yellow);
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.ink-input::selection,
+.activity::selection { background: rgba(255, 255, 0, 0.32); color: var(--yellow); }
+.ink-input:focus,
+.ink-input:active { color: var(--yellow); -webkit-text-fill-color: var(--yellow); }
+.ink-input:-webkit-autofill { -webkit-text-fill-color: var(--yellow); transition: background-color 9999s; }
+
+/* Subtle, non-colour focus cue: a thin dashed underline */
+.ink-input:focus-visible,
+.activity:focus-visible,
+.ink-input:focus,
+.activity:focus {
+  outline: none;
+  text-decoration: underline dashed rgba(255, 255, 255, 0.65);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Speech bubble ---------- */
+.bubble {
+  position: absolute;
+  z-index: 5;
+  left: calc(305 * var(--u));
+  top: calc(204 * var(--u));
+  width: calc(552 * var(--u));
+}
+.bubble__body {
+  position: relative;
+  min-height: calc(104 * var(--u));
+  padding: calc(10 * var(--u)) calc(22 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(22 * var(--u));
+  background: rgba(96, 96, 96, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    calc(3 * var(--u)) calc(5 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  color: var(--white);
+  font-size: calc(18 * var(--u));
+  line-height: calc(25 * var(--u));
+  overflow-wrap: anywhere;
+}
+/* Tail: sibling of the body (not a child) so its own backdrop blur samples the scene. */
+.bubble__tail {
+  position: absolute;
+  top: 100%;
+  right: calc(-10 * var(--u));
+  width: calc(78 * var(--u));
+  height: calc(27 * var(--u));
+  background: rgba(96, 96, 96, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* top edge sits flush on the bubble's bottom edge, sweeping out to a point at lower right */
+  clip-path: polygon(
+    0% 0%, 46% 0%, 50% 12%, 55% 30%, 61% 48%, 69% 65%, 78% 79%, 88% 89%, 100% 96%,
+    88% 98%, 74% 96%, 58% 87%, 43% 72%, 30% 52%, 20% 28%, 13% 8%, 10% 0%
+  );
+  pointer-events: none;
+}
+
+/* ---------- Personality ---------- */
+.personality {
+  left: calc(80 * var(--u));
+  top: calc(355 * var(--u));
+}
+.personality__heading {
+  font-size: calc(32 * var(--u));
+  line-height: 1.15;
+  letter-spacing: 0.36em;
+  color: var(--white);
+  white-space: nowrap;
+}
+.personality__lead { margin-right: calc(-2 * var(--u)); }
+.mbti {
+  display: inline-block;
+  color: var(--yellow);
+  letter-spacing: 0.2em;
+  user-select: none;
+  min-width: 4.2ch;
+}
+
+.sliders {
+  margin-top: calc(27 * var(--u));
+  margin-left: calc(3 * var(--u));
+  display: grid;
+  grid-template-columns: max-content calc(188 * var(--u)) max-content;
+  column-gap: calc(7 * var(--u));
+  row-gap: calc(5 * var(--u));
+  align-items: center;
+  font-size: calc(26 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--white);
+}
+.sliders__left { text-align: right; white-space: nowrap; }
+.sliders__right { text-align: left; white-space: nowrap; }
+
+/* ---- Custom range: dashed track, flat yellow block handle ---- */
+.trait {
+  --dash: calc(7 * var(--u));
+  --gap: calc(3 * var(--u));
+  --thick: max(1.5px, calc(2.2 * var(--u)));
+  --thumb-w: max(5px, calc(7 * var(--u)));
+  --thumb-h: max(11px, calc(16 * var(--u)));
+
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: calc(26 * var(--u));
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+  outline: none;
+}
+.trait:focus { outline: none; }
+
+/* WebKit / Blink */
+.trait::-webkit-slider-runnable-track {
+  height: var(--thumb-h);
+  border: 0;
+  background:
+    repeating-linear-gradient(to right,
+      var(--white) 0, var(--white) var(--dash),
+      transparent var(--dash), transparent calc(var(--dash) + var(--gap)))
+    center / 100% var(--thick) no-repeat;
+}
+.trait::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  border: 0;
+  border-radius: 0;
+  background: var(--yellow);
+  box-shadow: 0 0 calc(2 * var(--u)) rgba(0, 0, 0, 0.25);
+  cursor: grab;
+}
+.trait:active::-webkit-slider-thumb { cursor: grabbing; }
+
+/* Firefox */
+.trait::-moz-range-track {
+  height: var(--thumb-h);
+  border: 0;
+  background:
+    repeating-linear-gradient(to right,
+      var(--white) 0, var(--white) var(--dash),
+      transparent var(--dash), transparent calc(var(--dash) + var(--gap)))
+    center / 100% var(--thick) no-repeat;
+}
+.trait::-moz-range-progress { background: transparent; }
+.trait::-moz-range-thumb {
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  border: 0;
+  border-radius: 0;
+  background: var(--yellow);
+  box-shadow: 0 0 calc(2 * var(--u)) rgba(0, 0, 0, 0.25);
+  cursor: grab;
+}
+
+/* Keyboard focus: a thin white frame around the handle (not colour alone) */
+.trait:focus-visible::-webkit-slider-thumb { outline: 1px solid var(--white); outline-offset: 2px; }
+.trait:focus-visible::-moz-range-thumb { outline: 1px solid var(--white); outline-offset: 2px; }
+
+/* ---------- Secondary instruction ---------- */
+.hint {
+  margin-top: calc(24 * var(--u));
+  margin-left: calc(60 * var(--u));
+  font-size: calc(13.5 * var(--u));
+  line-height: 1.2;
+  color: var(--white);
+  pointer-events: none;
+}
+.hint__star { color: var(--red); }
+
+/* ---------- Daily activity ---------- */
+.today {
+  left: calc(83 * var(--u));
+  top: calc(628 * var(--u));
+  width: calc(600 * var(--u));
+  font-size: calc(23 * var(--u));
+  line-height: calc(32 * var(--u));
+  color: var(--white);
+}
+.activity {
+  color: var(--yellow);
+  -webkit-text-fill-color: var(--yellow);
+  caret-color: var(--yellow);
+  outline: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
+  -webkit-user-modify: read-write-plaintext-only;
+}
+.activity:empty::before {
+  content: "\200B";   /* keeps the caret a line-height tall when empty */
+}
+
+/* ---------- The woman ---------- */
+.lady {
+  position: absolute;
+  z-index: 6;
+  left: calc(682 * var(--u));
+  top: calc(6 * var(--u));
+  width: calc(692 * var(--u));
+  height: auto;
+  aspect-ratio: 3600 / 4500;
+  max-width: none;
+  filter: drop-shadow(calc(5 * var(--u)) calc(5 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.lady.is-loaded { opacity: 1; }
+
+/* Wider than the reference: keep her pinned to the right edge */
+@media (min-aspect-ratio: 1332 / 798) {
+  .lady { left: auto; right: calc(-42 * var(--u)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lady { transition: none; }
+}
+
+/* =========================================================
+   Narrow / mobile: same look, stacked and scrollable
+   ========================================================= */
+@media (max-width: 820px), (max-aspect-ratio: 4 / 5) {
+  :root { --m: min(1px, calc(100vw / 430)); }
+
+  body { overflow-x: hidden; overflow-y: auto; }
+
+  .stage {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 34px 30px 40px;
+    overflow: hidden;
+  }
+
+  .glass {
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border-radius: 28px;
+  }
+
+  .top-note, .title, .rule, .names, .bubble, .personality, .today, .lady {
+    position: relative;
+    left: auto; right: auto; top: auto;
+  }
+
+  .top-note { order: 1; font-size: 13px; }
+  .title {
+    order: 2;
+    margin-top: 6px;
+    font-size: clamp(44px, 15vw, 72px);
+    line-height: 0.98;
+    white-space: normal;
+    transform: none;
+  }
+  .rule { order: 3; margin-top: 22px; width: 120px; height: 4px; }
+  .names {
+    order: 4;
+    margin-top: 22px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .bubble { order: 5; margin-top: 26px; width: 100%; }
+  .bubble__body {
+    min-height: 0;
+    padding: 12px 16px 16px;
+    border-radius: 20px;
+    font-size: 17px;
+    line-height: 23px;
+  }
+  .bubble__tail { width: 66px; height: 26px; right: 4px; }
+
+  .lady {
+    order: 6;
+    width: min(118%, 560px);
+    margin: 4px -30px -30px auto;
+    align-self: flex-end;
+    aspect-ratio: 3600 / 4500;
+    filter: drop-shadow(5px 5px 8px rgba(0, 0, 0, 0.5));
+    /* fade her lower edge into the next section rather than covering it */
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  }
+
+  .personality { order: 7; margin-top: 18px; width: 100%; }
+  .personality__heading {
+    font-size: clamp(19px, 6.2vw, 28px);
+    letter-spacing: 0.24em;
+    white-space: normal;
+  }
+  .sliders {
+    margin: 22px 0 0;
+    grid-template-columns: max-content minmax(90px, 1fr) max-content;
+    column-gap: 6px;
+    row-gap: 10px;
+    font-size: clamp(14px, 4.3vw, 20px);
+    line-height: 1.1;
+  }
+  .trait {
+    height: 34px;
+    --dash: 6px;
+    --gap: 3px;
+    --thick: 2px;
+    --thumb-w: 8px;
+    --thumb-h: 18px;
+  }
+  .hint { margin: 18px 0 0; font-size: 13px; }
+
+  .today {
+    order: 8;
+    margin-top: 34px;
+    width: 100%;
+    font-size: clamp(19px, 5.6vw, 24px);
+    line-height: 1.38;
+  }
+}
