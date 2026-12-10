@@ -1,0 +1,29 @@
+/* Website description: Created to replicate the feeling of talking to a generative AI partner, this interactive website 
+allows you to customize your own "AI" partner. The page welcomes you with a frosted screen, letting you click to start
+the interactive experience. You enter your name, her name, scale her personality based on the Myers-Briggs Type Indicator 
+(MBTI) personality framework, and tell her a brief description about your day (or not. You don't enter in anything, see what
+happens!) She reacts real-time through her speech bubble, and often produces noises as a "human" partner would. Each page 
+(re)load curates a new partner model and background ambience at random. You may refresh as many times as you would like.
+
+Inspirations:
+1. https://thisxdoesnotexist.com/ "Using generative adversarial networks (GAN), we can learn how to create 
+realistic-looking fake versions of almost anything, as shown by this collection of sites that have sprung up in the past 
+month" (via https://thisxdoesnotexist.com/) 
+- I wanted to create a version of the this x does not exist without generative
+ai or deep learning, but still as interactive and fun. I initially found this site when I was around 11 years old, from 
+https://theuselessweb.com/. 2. "Love Machines: How Artificial Intelligence is Transforming Our Relationships is a 2026 
+non-fiction book by sociologist James Muldoon (published in January 2026 by Faber & Faber) that examines how AI companions 
+are reshaping human intimacy, mental health support, and social connection. Drawing on more than 100 interviews with users, 
+developers, psychologists, and chatbots themselves, Muldoon explores both the appeal of 'synthetic personas' and the commercial 
+risks of an emerging 'loneliness economy'" (via Goodreads).
+- This book was the main reason why I decided upon the topic of this project as generative AI. The book compiles stories and 
+interviews of various people who developed intimate relationships with AI partners, platonic or romantic. They develop such 
+intense bonds with someone who seems to agree with everything they say and make them feel accepted regardless of what point 
+they are at in life.
+3. AI girlfriends: for instance, GROK AI girlfriend, Replica, Character AI. These programs/applications use generative 
+AI chatbots to replicate human connection. Oftentimes, however, it feels very robotic and repetitive.
+Chat GPT often uses em dashes (-), antithetical parallelism (thats not blank, thats blank), and small pep talks that follows 
+the line "and honestly -- thats (growth)." followed by a sparkling emoji. It has become a widespread meme to replicate the 
+robotic speech patterns of Chat GPT. When you read my new "AI" partner's speech bubble, you will notice a satirical mockery 
+of this pattern.
+*/
